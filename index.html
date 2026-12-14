@@ -163,10 +163,28 @@
 
       <section id="space" class="section space">
         <h2 class="section__title" data-reveal>El espacio</h2>
-        <div class="space__wip" data-reveal>
-          <span class="space__wip-tape">🚧 WORK IN PROGRESS 🚧</span>
-          <span class="space__wip-sub">Estamos colgando las fotos de verdad — mientras tanto, imagina un gimnasio precioso aquí.</span>
+        <div class="gallery" data-gallery>
+          <button class="gallery__item g-w8" type="button" data-full="/images/espacio/espacio-01.jpg"><img src="/images/espacio/espacio-01.jpg" alt="Sala de entrenamiento de trc.movement vista desde el suelo de césped" loading="lazy" /></button>
+          <button class="gallery__item g-w4" type="button" data-full="/images/espacio/espacio-13.jpg"><img src="/images/espacio/espacio-13-sm.jpg" alt="Fachada de ladrillo y portón de la nave de trc.movement" loading="lazy" /></button>
+          <button class="gallery__item g-p" type="button" data-full="/images/espacio/espacio-15.jpg"><img src="/images/espacio/espacio-15-sm.jpg" alt="Zona de cardio con remos y bicis junto al portón" loading="lazy" /></button>
+          <button class="gallery__item g-p" type="button" data-full="/images/espacio/espacio-02.jpg"><img src="/images/espacio/espacio-02-sm.jpg" alt="Disco de halterofilia en la zona de fuerza" loading="lazy" /></button>
+          <button class="gallery__item g-p" type="button" data-full="/images/espacio/espacio-16.jpg"><img src="/images/espacio/espacio-16-sm.jpg" alt="Pared de anillas y zona de fuerza en blanco y negro" loading="lazy" /></button>
+          <button class="gallery__item g-p" type="button" data-full="/images/espacio/espacio-05.jpg"><img src="/images/espacio/espacio-05-sm.jpg" alt="Alumno entrenando en máquina de remo" loading="lazy" /></button>
+          <button class="gallery__item g-w8" type="button" data-full="/images/espacio/espacio-06.jpg"><img src="/images/espacio/espacio-06.jpg" alt="Alumna haciendo ejercicio de fuerza en el suelo" loading="lazy" /></button>
+          <button class="gallery__item g-w4" type="button" data-full="/images/espacio/espacio-17.jpg"><img src="/images/espacio/espacio-17-sm.jpg" alt="Pasillo con suelo de madera y puertas de los vestuarios" loading="lazy" /></button>
+          <button class="gallery__item g-p" type="button" data-full="/images/espacio/espacio-19.jpg"><img src="/images/espacio/espacio-19-sm.jpg" alt="Vestuario con banco de madera y espejo" loading="lazy" /></button>
+          <button class="gallery__item g-p" type="button" data-full="/images/espacio/espacio-18.jpg"><img src="/images/espacio/espacio-18-sm.jpg" alt="Ducha del vestuario" loading="lazy" /></button>
+          <button class="gallery__item g-p" type="button" data-full="/images/espacio/espacio-08.jpg"><img src="/images/espacio/espacio-08-sm.jpg" alt="Dos personas entrenando en blanco y negro" loading="lazy" /></button>
+          <button class="gallery__item g-p" type="button" data-full="/images/espacio/espacio-07.jpg"><img src="/images/espacio/espacio-07-sm.jpg" alt="Remos y bicicletas de aire en la zona de cardio" loading="lazy" /></button>
+          <button class="gallery__item g-h" type="button" data-full="/images/espacio/espacio-03.jpg"><img src="/images/espacio/espacio-03-sm.jpg" alt="Entrenador explicando un ejercicio a dos alumnos" loading="lazy" /></button>
+          <button class="gallery__item g-h" type="button" data-full="/images/espacio/espacio-10.jpg"><img src="/images/espacio/espacio-10-sm.jpg" alt="Clase en grupo reducido en la sala" loading="lazy" /></button>
+          <button class="gallery__item g-p" type="button" data-full="/images/espacio/espacio-09.jpg"><img src="/images/espacio/espacio-09-sm.jpg" alt="Estantería de mancuernas" loading="lazy" /></button>
+          <button class="gallery__item g-p" type="button" data-full="/images/espacio/espacio-14.jpg"><img src="/images/espacio/espacio-14-sm.jpg" alt="Calle Castilla, acceso a trc.movement en Mejorada del Campo" loading="lazy" /></button>
+          <button class="gallery__item g-p" type="button" data-full="/images/espacio/espacio-11.jpg"><img src="/images/espacio/espacio-11-sm.jpg" alt="Alumno sentado en el suelo del gimnasio" loading="lazy" /></button>
+          <button class="gallery__item g-p" type="button" data-full="/images/espacio/espacio-04.jpg"><img src="/images/espacio/espacio-04-sm.jpg" alt="Barra con discos en el gimnasio" loading="lazy" /></button>
+          <button class="gallery__item g-full" type="button" data-full="/images/espacio/espacio-12.jpg"><img src="/images/espacio/espacio-12.jpg" alt="Entrenador y alumno conversando en la sala de trc.movement" loading="lazy" /></button>
         </div>
+
       </section>
 
       <section id="cta" class="section cta">
@@ -225,6 +243,13 @@
         <p class="footer__legal">&copy; <span data-year></span> trc.movement · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a></p>
       </footer>
     </main>
+    <div class="lightbox" data-lightbox hidden>
+      <img class="lightbox__img" alt="" />
+      <button class="lightbox__close" type="button" aria-label="Cerrar">✕</button>
+      <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Foto anterior">‹</button>
+      <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Foto siguiente">›</button>
+      <span class="lightbox__count"></span>
+    </div>
 
     <script type="module" src="/src/main.js"></script>
   </body>

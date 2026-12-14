@@ -158,7 +158,82 @@ gsap.utils.toArray('.stat__count').forEach((el) => {
   })
 })
 
-const ctaForm = document.querySelector('.cta__form')
+const galleryItems = gsap.utils.toArray('.gallery__item')
+const lightbox = document.querySelector('[data-lightbox]')
+if (galleryItems.length && lightbox) {
+  const lbImg = lightbox.querySelector('.lightbox__img')
+  const lbCount = lightbox.querySelector('.lightbox__count')
+  let current = 0
+  let lastFocus = null
+
+  gsap.from(galleryItems, {
+    opacity: 0,
+    y: 50,
+    duration: 0.9,
+    ease: 'power3.out',
+    stagger: 0.06,
+    scrollTrigger: { trigger: '[data-gallery]', start: 'top 80%' },
+  })
+
+  const show = (i) => {
+    current = (i + galleryItems.length) % galleryItems.length
+    const item = galleryItems[current]
+    lbImg.src = item.dataset.full
+    lbImg.alt = item.querySelector('img').alt
+    lbCount.textContent = `${current + 1} / ${galleryItems.length}`
+    galleryItems[(current + 1) % galleryItems.length] &&
+      (new Image().src = galleryItems[(current + 1) % galleryItems.length].dataset.full)
+  }
+
+  const open = (i) => {
+    lastFocus = document.activeElement
+    show(i)
+    lightbox.hidden = false
+    requestAnimationFrame(() => lightbox.classList.add('is-open'))
+    lenis.stop()
+    lightbox.querySelector('.lightbox__close').focus()
+  }
+
+  const close = () => {
+    lightbox.classList.remove('is-open')
+    lenis.start()
+    setTimeout(() => {
+      lightbox.hidden = true
+    }, 300)
+    lastFocus && lastFocus.focus()
+  }
+
+  galleryItems.forEach((item, i) => item.addEventListener('click', () => open(i)))
+  lightbox.querySelector('.lightbox__close').addEventListener('click', close)
+  lightbox.querySelector('.lightbox__nav--prev').addEventListener('click', (e) => {
+    e.stopPropagation()
+    show(current - 1)
+  })
+  lightbox.querySelector('.lightbox__nav--next').addEventListener('click', (e) => {
+    e.stopPropagation()
+    show(current + 1)
+  })
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) close()
+  })
+  window.addEventListener('keydown', (e) => {
+    if (lightbox.hidden) return
+    if (e.key === 'Escape') close()
+    if (e.key === 'ArrowLeft') show(current - 1)
+    if (e.key === 'ArrowRight') show(current + 1)
+  })
+
+  let touchX = null
+  lightbox.addEventListener('touchstart', (e) => (touchX = e.touches[0].clientX), { passive: true })
+  lightbox.addEventListener('touchend', (e) => {
+    if (touchX === null) return
+    const dx = e.changedTouches[0].clientX - touchX
+    if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1))
+    touchX = null
+  })
+}
+
+const ctaForm =document.querySelector('.cta__form')
 ctaForm.addEventListener('submit', (e) => {
   e.preventDefault()
   const phone = ctaForm.dataset.whatsapp
